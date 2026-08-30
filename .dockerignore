@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+.git/
+.gitignore
+*.md
+.env
+.env.*
+!.env.example
