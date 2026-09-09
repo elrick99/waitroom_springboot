@@ -2,16 +2,14 @@
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /build
 
-# Couche de cache dédiée aux dépendances : ne se réinvalide que si pom.xml change.
+# Keep the dependency manifest in its own layer so Docker can reuse it when sources change.
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
 
 COPY src ./src
 RUN mvn -q -B -DskipTests package
 
 # ---- Runtime stage ----
-FROM eclipse-temurin:25-jre-alpine
-RUN addgroup -S app && adduser -S app -G app
+FROM mcr.microsoft.com/openjdk/jdk:25-distroless
 WORKDIR /app
 COPY --from=build /build/target/waitingroom-backend.jar app.jar
 USER app

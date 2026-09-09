@@ -798,7 +798,7 @@ docker compose logs -f app
 ```
 
 Le `Dockerfile` est multi-stage (`maven:3.9-eclipse-temurin-25` pour builder, puis
-`eclipse-temurin:25-jre-alpine` pour l'exécution, utilisateur non-root). Le profil actif en
+`mcr.microsoft.com/openjdk/jdk:25-distroless` pour l'exécution, utilisateur non-root). Le profil actif en
 conteneur est `docker` (`application-docker.yml` : pas de valeurs par défaut sur les secrets,
 `DATABASE_URL`/`JWT_SECRET` doivent être fournis, sinon le conteneur refuse de démarrer — c'est
 volontaire).

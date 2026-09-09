@@ -141,7 +141,7 @@ docker compose up --build
 ```
 
 Démarre PostgreSQL (`db`) et l'application (`app`, exposée sur `:8080`), `app` attend que `db`
-soit healthy avant de démarrer. Le `Dockerfile` est un build multi-stage (Maven → JRE Alpine),
+soit healthy avant de démarrer. Le `Dockerfile` est un build multi-stage (Maven → JRE distroless Java 25),
 l'image finale tourne avec un utilisateur non-root.
 
 ```bash
