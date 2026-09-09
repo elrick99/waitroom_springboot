@@ -55,16 +55,16 @@ métier.
 - Ce qu'est un conteneur Docker et pourquoi on l'utilise en dev (isolation, reproductibilité).
 
 **Ce que tu dois faire** :
-1. Installer **JDK 21** (pas une version plus récente — vérifie la compatibilité de Lombok si tu
-   choisis une version plus haute, c'est une source d'erreurs classique).
+1. Installer **JDK 25** et Lombok 1.18.48 (la version de Lombok doit rester compatible avec le JDK
+  utilisé par l'annotation processor).
 2. Installer Maven, PostgreSQL 16, et un runtime Docker (Docker Desktop ou une alternative
    légère comme colima).
 3. Créer un dossier de projet vide et l'initialiser en dépôt git (`git init`).
 
 **Comment savoir que c'est bon** :
 ```bash
-java -version     # doit afficher 21.x
-mvn -version      # doit utiliser le JDK 21
+  java -version     # doit afficher 25.x
+  mvn -version      # doit utiliser le JDK 25
 pg_isready         # doit répondre "accepting connections"
 docker ps          # ne doit pas renvoyer d'erreur de connexion au daemon
 ```
@@ -86,7 +86,7 @@ utiliser pour tout le reste.
   chacun avec ses propres controller/service/repository/entity/dto).
 
 **Ce que tu dois faire** :
-1. Générer un projet via [start.spring.io](https://start.spring.io) (Maven, Java 21) avec les
+1. Générer un projet via [start.spring.io](https://start.spring.io) (Maven, Java 25) avec les
    dépendances : Spring Web, Spring Data JPA, Spring Security, Validation, WebSocket, PostgreSQL
    Driver, Lombok.
 2. Choisir une organisation de packages **par domaine métier** (`auth`, `user`, `organization`,

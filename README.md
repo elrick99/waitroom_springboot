@@ -71,15 +71,14 @@ Choix techniques notables (voir le code pour le détail) :
 
 ## Stack technique
 
-Java 21 · Spring Boot 3.3 (Web, Data JPA, Security, Validation, WebSocket) · PostgreSQL 16 ·
+Java 25 · Spring Boot 3.3 (Web, Data JPA, Security, Validation, WebSocket) · PostgreSQL 16 ·
 Flyway · JWT (JJWT) · springdoc-openapi (Swagger) · Maven · JUnit 5 / Mockito / Testcontainers ·
 Docker / Docker Compose · Lombok.
 
 ## Prérequis
 
-- **JDK 21** (le JDK doit être exactement la version 21 — les JDK plus récents, ex. 26, sont
-  incompatibles avec l'annotation processor de Lombok utilisé par ce projet). Sous macOS :
-  `brew install openjdk@21` puis pointer `JAVA_HOME` dessus.
+- **JDK 25** (avec Lombok 1.18.48 pour la compatibilité de l'annotation processor). Sous macOS :
+  installer un JDK 25 puis pointer `JAVA_HOME` dessus.
 - **Maven 3.9+** (`brew install maven` si absent).
 - **PostgreSQL 16** pour un lancement local hors Docker (`brew install postgresql@16`), ou
   **Docker** (voir plus bas) pour tout faire tourner en conteneurs.

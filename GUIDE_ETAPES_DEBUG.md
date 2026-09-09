@@ -41,10 +41,9 @@ Convention utilisée partout dans ce document : `BASE=http://localhost:8080/api/
 
 ### Piège n°1 : la version du JDK
 
-Lombok (génération de `getId()`, `getOrganizationId()`, etc. sur toutes les entités) ne
-fonctionne pas avec un JDK trop récent (JDK 26 testé et cassé sur cette machine : erreurs
-`cannot find symbol` sur des getters pourtant générés par `@Data`/`@Getter`). **Le projet doit
-être compilé avec JDK 21**, jamais avec la version « par défaut » de la machine si elle diffère.
+Lombok (génération de `getId()`, `getOrganizationId()`, etc. sur toutes les entités) doit rester
+aligné avec le JDK utilisé. **Le projet doit être compilé avec JDK 25 et Lombok 1.18.48**, jamais
+avec une version Java différente de celle configurée dans `pom.xml`.
 
 ```bash
 # Vérifier la version active
@@ -798,8 +797,8 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/v1/auth/login
 docker compose logs -f app
 ```
 
-Le `Dockerfile` est multi-stage (`maven:3.9-eclipse-temurin-21` pour builder, puis
-`eclipse-temurin:21-jre-alpine` pour l'exécution, utilisateur non-root). Le profil actif en
+Le `Dockerfile` est multi-stage (`maven:3.9-eclipse-temurin-25` pour builder, puis
+`eclipse-temurin:25-jre-alpine` pour l'exécution, utilisateur non-root). Le profil actif en
 conteneur est `docker` (`application-docker.yml` : pas de valeurs par défaut sur les secrets,
 `DATABASE_URL`/`JWT_SECRET` doivent être fournis, sinon le conteneur refuse de démarrer — c'est
 volontaire).
@@ -856,8 +855,8 @@ Historique utile pour ne pas réintroduire les mêmes bugs en modifiant ce code.
 
 **#1 — JDK 26 casse Lombok.** `cannot find symbol getId()`/`getOrganizationId()` alors que les
 entités portent bien `@Getter`/`@Data`. Cause : l'annotation processor Lombok packagé avec ce
-projet n'est pas compatible avec le JDK 26 de la machine. Fix : toujours compiler avec JDK 21
-(`JAVA_HOME` explicite, voir Étape 0).
+projet n'est pas compatible avec le JDK 26 de la machine. Fix : compiler avec JDK 25 et Lombok
+1.18.48 (`JAVA_HOME` explicite, voir Étape 0).
 
 **#2 — Postgres macOS "postmaster became multithreaded during startup".** Cause : locale mal
 configurée. Fix : `export LC_ALL="en_US.UTF-8"` avant `pg_ctl`/`brew services start`.
